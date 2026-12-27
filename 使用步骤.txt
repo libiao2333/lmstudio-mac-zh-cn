@@ -1,0 +1,65 @@
+﻿LM Studio 简体中文汉化（适配 0.4.32）— 一键使用步骤
+================================================
+
+【准备环境】
+- Windows 10 / 11（64 位）或 macOS，已安装对应系统的 LM Studio 0.4.x（已完整实测 0.4.32+3）。
+- 不需要安装 Python、Node 或任何运行环境；Windows 使用自带 PowerShell，macOS 使用自带 Perl。
+- 压缩包解压到任意文件夹都行（桌面、下载、D 盘都可以），完整解压即可。
+- 不锁死版本号：一键汉化会先检查当前版本的词典和 index.html 是否能匹配，能匹配就能用；
+  不匹配会在关闭软件前提示并中止，不会修改任何文件。
+
+【macOS：第一次运行前】
+1. 打开“系统设置”。
+2. 进入“隐私与安全性” → “App 管理”。
+3. 找到并开启“终端（Terminal）”的权限。
+   这一步是为了让脚本能关闭 LM Studio，并修改 LM Studio.app 内的界面文件。
+4. 如果系统没有显示“App 管理”，请先运行一次“一键汉化.command”，
+   在权限提示中允许“终端（Terminal）”，再重新运行一次。
+
+【macOS：一键汉化】
+1. 把压缩包完整解压到一个文件夹（不要在压缩包预览窗口里直接双击）。
+2. 在 Finder 中双击“一键汉化.command”。
+   脚本会自动：找到 /Applications 或 ~/Applications 下的 LM Studio.app →
+   检查界面文件兼容性 → 自动关闭正在运行的 LM Studio →
+   备份原版 → 写入汉化 → 把应用语言设为简体中文 → 自动重新打开 LM Studio。
+3. 看到“汉化已应用 ✅”后，等 LM Studio 窗口重新打开即可。
+
+【macOS：一键还原】
+在 Finder 中双击“一键还原.command”，脚本会自动关闭 LM Studio、
+恢复官方原版并重新打开。
+
+如果 LM Studio 安装在其他位置，可在解压目录中打开“终端”，运行：
+LMSTUDIO_DIR="/自定义路径/LM Studio.app" ./一键汉化.command
+
+【Windows：一键汉化】
+1. 把压缩包完整解压到一个文件夹（不要在压缩包预览窗口里直接双击）。
+2. 双击“一键汉化.bat”。
+   脚本会自动：找到 LM Studio 安装目录 → 自动关闭正在运行的 LM Studio →
+   写入汉化 → 把应用语言设为简体中文 → 自动重新打开 LM Studio。
+3. 看到“汉化已应用 ✅”后，等 LM Studio 窗口重新打开即可。
+
+【Windows：一键还原】
+双击“一键还原.bat”，脚本会自动关闭 LM Studio、恢复官方原版并重新打开。
+
+【Windows：如果提示权限不足】
+右键“一键汉化.bat”或“一键还原.bat”，选择“以管理员身份运行”。
+
+【如果找不到 LM Studio 安装目录】
+Windows 脚本会读取 LM Studio 自己记录的安装位置（app-install-location.json），
+并尝试常见目录（%LOCALAPPDATA%\Programs\LM Studio、C:\Program Files\LM Studio、
+C:\LM Studio）。
+macOS 脚本会读取 ~/.lmstudio/.internal/app-install-location.json，
+并尝试 /Applications/LM Studio.app 和 ~/Applications/LM Studio.app。
+如果仍然找不到，可设置 LMSTUDIO_DIR 指向 LM Studio 安装目录，
+再重新运行对应的“一键汉化”脚本。
+
+【注意事项】
+- 首次运行会自动创建 backup 文件夹，里面是当前版本的原版文件备份，用于一键还原；
+  生成后不要删除它。
+- 如果 LM Studio 以后自动更新到更高版本，汉化会失效（等于回到官方原版，不会损坏软件）；
+  更新后也可以再次双击对应系统的“一键汉化”脚本做预检：
+  匹配就能继续用，不匹配会安全中止。
+- 本包已完整验证 0.4.32+3；其他版本只要词典与界面结构一致也能用。
+  如果版本不同且文件内容有变化，脚本会在写入前安全中止，不会改动任何文件。
+
+更详细的原理、文件清单和哈希见 README.md。
